@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontline Technology 360, LLC | Public Safety Focused. Technology Driven.</title>
+    <meta name="description" content="Frontline Technology 360, LLC delivers mission-critical public safety radio, mobile broadband, FirstNet, enterprise IT, consulting, and digital management solutions.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#05080f',
+                        darkBg: '#080c17',
+                        cardBg: '#0b1326',
+                        neonBlue: '#00a2ff',
+                        electricBlue: '#38bdf8',
+                        deepBlue: '#0052cc',
+                        silverLight: '#e2e8f0',
+                        silverMid: '#cbd5e1',
+                    },
+                    boxShadow: {
+                        'neon': '0 0 24px rgba(0, 162, 255, 0.35)',
+                        'neon-lg': '0 0 42px rgba(0, 162, 255, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #05080f;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background tech grid */
+        .bg-tech-grid {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(0, 162, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 162, 255, 0.045) 1px, transparent 1px);
+        }
+
+        /* Glassmorphic tech cards */
+        .tech-card {
+            background: linear-gradient(155deg, rgba(13, 22, 43, 0.92) 0%, rgba(7, 12, 24, 0.96) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .tech-card:hover {
+            border-color: rgba(0, 162, 255, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 162, 255, 0.14);
+            transform: translateY(-3px);
+        }
+
+        /* Metallic silver & blue gradient typography */
+        .text-silver-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-blue-gradient {
+            background: linear-gradient(135deg, #7dd3fc 0%, #00a2ff 50%, #0052cc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Subtle floating animation for hero logo */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .flt-logo-svg {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-neonBlue selection:text-black">
+
+    <!-- =====================================================================
+         1. STICKY RESPONSIVE NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Inline SVG Logo (nav_ prefix) -->
+            <a href="#top" class="flex items-center gap-3 shrink-0 group" aria-label="Frontline Technology 360 Home">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-11 h-11 flt-logo-svg drop-shadow-[0_0_10px_rgba(0,162,255,0.45)]">
+                    <defs>
+                        <radialGradient id="nav_globe" cx="42%" cy="36%" r="60%">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="50%" stop-color="#0084ff"/>
+                            <stop offset="100%" stop-color="#001f4d"/>
+                        </radialGradient>
+                        <linearGradient id="nav_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="50%" stop-color="#cbd5e1"/>
+                            <stop offset="100%" stop-color="#64748b"/>
+                        </linearGradient>
+                        <linearGradient id="nav_arrow" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#0052cc"/>
+                            <stop offset="60%" stop-color="#00a2ff"/>
+                            <stop offset="100%" stop-color="#7dd3fc"/>
+                        </linearGradient>
+                        <clipPath id="nav_clip">
+                            <circle cx="50" cy="50" r="30"/>
+                        </clipPath>
+                    </defs>
+                    <path d="M 10 56 C 10 26, 42 8, 76 18 C 90 22, 94 34, 88 44" fill="none" stroke="url(#nav_silver)" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="50" cy="50" r="30" fill="url(#nav_globe)" stroke="#38bdf8" stroke-width="1"/>
+                    <g clip-path="url(#nav_clip)">
+                        <ellipse cx="50" cy="50" rx="14" ry="30" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                        <line x1="20" y1="50" x2="80" y2="50" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                        <ellipse cx="50" cy="34" rx="26" ry="6" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+                        <ellipse cx="50" cy="66" rx="26" ry="6" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+                    </g>
+                    <path d="M 9 62 C 18 82, 56 88, 86 48 L 93 53 L 96 34 L 76 39 L 82 44 C 57 78, 25 72, 14 58 Z" fill="url(#nav_arrow)" stroke="#bae6fd" stroke-width="0.6"/>
+                </svg>
+                <div class="flex flex-col leading-none">
+                    <span class="font-black text-base sm:text-lg tracking-wider text-silver-gradient">
+                        FRONT<span class="text-neonBlue">LINE</span>
+                    </span>
+                    <span class="font-bold text-[10px] sm:text-[11px] tracking-[0.18em] text-silverMid mt-0.5">
+                        TECHNOLOGY <span class="text-neonBlue font-black">360</span><span class="text-[9px] text-slate-400 font-semibold">, LLC</span>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#solutions" class="hover:text-electricBlue transition-colors">Solutions</a>
+                <a href="#platforms" class="hover:text-electricBlue transition-colors">Platforms</a>
+                <a href="#leadership" class="hover:text-electricBlue transition-colors">Leadership</a>
+                <a href="#mission" class="hover:text-electricBlue transition-colors">Mission</a>
+                <a href="#contact" class="hover:text-electricBlue transition-colors">Contact</a>
+            </nav>
+
+            <!-- Desktop CTA + Mobile Hamburger -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-neonBlue to-deepBlue hover:from-electricBlue hover:to-neonBlue shadow-neon transition-all border border-cyan-400/30">
+                    <span>Request Consultation</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <button id="mobileMenuBtn" type="button" aria-label="Toggle Navigation Menu" class="lg:hidden p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:text-white hover:border-neonBlue transition-colors">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800/80 bg-darkBg/98 backdrop-blur-md">
+            <div class="px-4 py-4 space-y-2 text-sm font-medium">
+                <a href="#solutions" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/80 hover:text-electricBlue transition-colors">Solutions</a>
+                <a href="#platforms" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/80 hover:text-electricBlue transition-colors">Platforms</a>
+                <a href="#leadership" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/80 hover:text-electricBlue transition-colors">Leadership</a>
+                <a href="#mission" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/80 hover:text-electricBlue transition-colors">Mission</a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800/80 hover:text-electricBlue transition-colors">Contact</a>
+                <a href="#contact" class="mobile-nav-link block mt-2 px-4 py-3 rounded-xl text-center font-bold text-white bg-gradient-to-r from-neonBlue to-deepBlue shadow-neon">
+                    Request Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- =====================================================================
+             2. HERO SECTION
+             ===================================================================== -->
+        <section class="relative overflow-hidden bg-tech-grid pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-slate-800/60">
+            <!-- Radial Glow Orbs -->
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-neonBlue/15 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] bg-deepBlue/20 rounded-full blur-[130px] pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neonBlue/10 border border-neonBlue/35 text-electricBlue text-xs font-bold uppercase tracking-widest mb-6">
+                        <span class="w-2 h-2 rounded-full bg-neonBlue animate-pulse"></span>
+                        <span>Public Safety Focused. Technology Driven.</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] mb-6">
+                        <span class="text-silver-gradient">Mission-Critical Technology</span><br>
+                        <span class="text-blue-gradient">Built for the Frontline</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-9">
+                        Frontline Technology 360, LLC delivers dependable public safety communications, mobile broadband, FirstNet readiness, enterprise IT &amp; cybersecurity, strategic consulting, and modern digital management.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-neonBlue to-deepBlue hover:from-electricBlue hover:to-neonBlue shadow-neon-lg transition-all border border-cyan-400/30 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Schedule a Consultation</span>
+                        </a>
+                        <a href="#solutions" class="w-full sm:w-auto px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-silverLight bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-neonBlue/60 transition-all flex items-center justify-center gap-2">
+                            <span>Explore Solutions</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-electricBlue"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Prominent SVG Logo Showcase (hero_ prefix) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md p-6 sm:p-8 rounded-3xl tech-card shadow-2xl animate-float-slow">
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-neonBlue/10 via-transparent to-deepBlue/15 pointer-events-none"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" class="w-full flt-logo-svg relative z-10" role="img" aria-label="Frontline Technology 360, LLC Emblem">
+                            <defs>
+                                <radialGradient id="hero_globe" cx="42%" cy="35%" r="60%">
+                                    <stop offset="0%" stop-color="#38bdf8"/>
+                                    <stop offset="45%" stop-color="#0084ff"/>
+                                    <stop offset="82%" stop-color="#004499"/>
+                                    <stop offset="100%" stop-color="#001a3d"/>
+                                </radialGradient>
+                                <linearGradient id="hero_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="40%" stop-color="#cbd5e1"/>
+                                    <stop offset="72%" stop-color="#64748b"/>
+                                    <stop offset="100%" stop-color="#e2e8f0"/>
+                                </linearGradient>
+                                <linearGradient id="hero_arrow" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#0055cc"/>
+                                    <stop offset="50%" stop-color="#00a2ff"/>
+                                    <stop offset="100%" stop-color="#bae6fd"/>
+                                </linearGradient>
+                                <linearGradient id="hero_wordmark" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="40%" stop-color="#cbd5e1"/>
+                                    <stop offset="62%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#00a2ff"/>
+                                </linearGradient>
+                                <radialGradient id="hero_flare" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                                    <stop offset="35%" stop-color="#7dd3fc" stop-opacity="0.8"/>
+                                    <stop offset="100%" stop-color="#00a2ff" stop-opacity="0"/>
+                                </radialGradient>
+                                <filter id="hero_glow" x="-25%" y="-25%" width="150%" height="150%">
+                                    <feGaussianBlur stdDeviation="2.8" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                                <clipPath id="hero_globeClip">
+                                    <circle cx="160" cy="62" r="48"/>
+                                </clipPath>
+                            </defs>
+
+                            <!-- Rear Metallic Ring -->
+                            <path d="M 48 74 C 54 28, 126 5, 208 16 C 250 22, 270 38, 260 56" fill="none" stroke="url(#hero_silver)" stroke-width="6.5" stroke-linecap="round"/>
+                            <path d="M 56 78 C 68 38, 134 15, 212 24 C 246 28, 260 42, 250 58" fill="none" stroke="#00a2ff" stroke-width="2" stroke-opacity="0.85"/>
+
+                            <!-- Globe -->
+                            <circle cx="160" cy="62" r="48" fill="url(#hero_globe)" stroke="#38bdf8" stroke-width="1.3"/>
+                            <g clip-path="url(#hero_globeClip)">
+                                <path d="M 126 32 C 138 26, 152 29, 157 39 C 160 46, 152 52, 148 58 C 145 62, 148 68, 144 72 C 138 73, 132 65, 125 54 C 120 46, 120 36, 126 32 Z" fill="#f8fafc" opacity="0.9"/>
+                                <path d="M 150 68 C 158 67, 166 74, 168 85 C 169 94, 162 101, 155 99 C 150 96, 148 86, 146 78 Z" fill="#f1f5f9" opacity="0.86"/>
+                                <path d="M 178 30 C 190 27, 203 33, 204 45 C 205 52, 196 56, 189 53 C 181 50, 175 40, 178 30 Z" fill="#e2e8f0" opacity="0.82"/>
+                                <ellipse cx="160" cy="62" rx="19" ry="48" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+                                <ellipse cx="160" cy="62" rx="35" ry="48" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
+                                <line x1="160" y1="14" x2="160" y2="110" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                                <line x1="112" y1="62" x2="208" y2="62" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+                                <ellipse cx="160" cy="40" rx="42" ry="8" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
+                                <ellipse cx="160" cy="84" rx="42" ry="8" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
+                            </g>
+
+                            <!-- Swooping Blue Orbital Arrow -->
+                            <path d="M 44 82 C 64 116, 168 122, 252 56 L 242 47 L 282 36 L 269 75 L 260 66 C 172 132, 58 126, 44 82 Z" fill="url(#hero_arrow)" stroke="#bae6fd" stroke-width="0.8" filter="url(#hero_glow)"/>
+                            <path d="M 56 85 C 86 110, 174 112, 248 60" fill="none" stroke="url(#hero_silver)" stroke-width="2.2" stroke-linecap="round"/>
+
+                            <!-- Lens Flare -->
+                            <g transform="translate(206, 45)">
+                                <circle cx="0" cy="0" r="14" fill="url(#hero_flare)"/>
+                                <path d="M -18 0 L 18 0 M 0 -18 L 0 18" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.92"/>
+                            </g>
+
+                            <!-- Wordmarks -->
+                            <text x="160" y="142" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="33" letter-spacing="2.2" fill="url(#hero_wordmark)">FRONTLINE</text>
+                            <text x="160" y="160" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="2.1">
+                                <tspan fill="#f8fafc">TECHNOLOGY </tspan>
+                                <tspan fill="#00a2ff">360</tspan>
+                                <tspan fill="#cbd5e1">, LLC</tspan>
+                            </text>
+                            <line x1="34" y1="168" x2="286" y2="168" stroke="#00a2ff" stroke-width="1" stroke-opacity="0.75"/>
+                            <text x="160" y="182" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-style="italic" font-weight="600" font-size="9.5" letter-spacing="0.4" fill="#cbd5e1">Public Safety Focused. Technology Driven.</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. QUOTE / MISSION BANNER
+             ===================================================================== -->
+        <section id="mission" class="py-16 sm:py-20 bg-darkBg border-b border-slate-800/60">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-cardBg via-[#0d1933] to-cardBg border border-neonBlue/35 shadow-neon text-center overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-neonBlue to-transparent"></div>
+                    <i class="fa-solid fa-quote-left text-3xl sm:text-4xl text-neonBlue/40 mb-4 block"></i>
+                    <blockquote class="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug tracking-tight max-w-4xl mx-auto">
+                        &ldquo;When every second counts, reliable communications and modern infrastructure aren&rsquo;t just IT projects&mdash;they&rsquo;re <span class="text-blue-gradient">life saving</span> systems.&rdquo;
+                    </blockquote>
+                    <div class="mt-6 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-silverMid">
+                        Frontline Technology 360, LLC &bull; Mission Standard
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. 6-PILLAR TECHNOLOGY SOLUTIONS GRID
+             ===================================================================== -->
+        <section id="solutions" class="py-20 sm:py-28 bg-obsidian bg-tech-grid border-b border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-neonBlue/10 border border-neonBlue/30 text-electricBlue text-xs font-bold uppercase tracking-widest mb-4">
+                        Core Capabilities
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-silver-gradient tracking-tight mb-4">
+                        Six Pillars of Mission-Ready Technology
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        From tactical radio systems and vehicle connectivity to enterprise cybersecurity and digital outreach, we engineer reliable solutions built for high-stakes environments.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Pillar 1 -->
+                    <article class="tech-card rounded-2xl p-7 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-neonBlue/12 border border-neonBlue/35 flex items-center justify-center text-electricBlue text-xl mb-5">
+                            <i class="fa-solid fa-walkie-talkie"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Public Safety Radio &amp; Station Alerting</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed flex-grow">
+                            End-to-end fleet planning, programming, and integration for Motorola APX portables and mobiles, DVRS vehicular repeaters, WestNet Station Alerting, and CAD dispatch workflows.
+                        </p>
+                    </article>
+
+                    <!-- Pillar 2 -->
+                    <article class="tech-card rounded-2xl p-7 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-neonBlue/12 border border-neonBlue/35 flex items-center justify-center text-electricBlue text-xl mb-5">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Mobile Broadband &amp; Vehicle Connectivity</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed flex-grow">
+                            Resilient apparatus and fleet connectivity powered by Sierra Wireless MG90 and XR60 routers, ruggedized in-vehicle MDTs, high-gain antennas, and seamless multi-carrier failover.
+                        </p>
+                    </article>
+
+                    <!-- Pillar 3 -->
+                    <article class="tech-card rounded-2xl p-7 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-neonBlue/12 border border-neonBlue/35 flex items-center justify-center text-electricBlue text-xl mb-5">
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">First Responder Network (FirstNet)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed flex-grow">
+                            Strategic onboarding and administration for FirstNet Local Control, priority and preemption planning, GETS/WPS readiness, and multi-carrier resilience across AT&amp;T, Verizon, and T-Mobile.
+                        </p>
+                    </article>
+
+                    <!-- Pillar 4 -->
+                    <article class="tech-card rounded-2xl p-7 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-neonBlue/12 border border-neonBlue/35 flex items-center justify-center text-electricBlue text-xl mb-5">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Enterprise IT, Networks &amp; Cybersecurity</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed flex-grow">
+                            Hardened network architecture utilizing Cisco and Meraki switches, Wi-Fi, and firewalls, alongside Cisco Umbrella, DUO MFA, CommVault immutable backups, and Microsoft 365 governance.
+                        </p>
+                    </article>
+
+                    <!-- Pillar 5 -->
+                    <article class="tech-card rounded-2xl p-7 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-neonBlue/12 border border-neonBlue/35 flex items-center justify-center text-electricBlue text-xl mb-5">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Technology Consulting &amp; Advisory</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed flex-grow">
+                            Independent executive guidance for strategic IT roadmaps, RFP development, procurement support, vendor management, lifecycle budgeting, and grant funding alignment.
+                        </p>
+                    </article>
+
+                    <!-- Pillar 6 -->
+                    <article class="tech-card rounded-2xl p-7 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-neonBlue/12 border border-neonBlue/35 flex items-center justify-center text-electricBlue text-xl mb-5">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Website &amp; Social Media Management</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed flex-grow">
+                            Modern, responsive website design hosted on Cloudflare Pages, domain and DNS management, ongoing content updates, and public-facing social media strategy to keep communities informed.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. VENDOR & PLATFORM ECOSYSTEM BADGES
+             ===================================================================== -->
+        <section id="platforms" class="py-16 sm:py-20 bg-darkBg border-b border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-electricBlue">Trusted Ecosystem</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Vendor &amp; Platform Experience</h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">Motorola Solutions</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">FirstNet</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">WestNet</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">Sierra Wireless</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">Cisco Meraki</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">Microsoft 365</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">Cloudflare</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">Dell</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">HPE</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">DUO Security</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">CommVault</div>
+                    <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4 text-center text-xs sm:text-sm font-bold text-silverLight tracking-wide hover:border-neonBlue/50 transition-colors">Getac</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. LEADERSHIP SECTION (Strictly Separated from Fire Dept Titles)
+             ===================================================================== -->
+        <section id="leadership" class="py-20 sm:py-24 bg-obsidian border-b border-slate-800/60">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="tech-card rounded-3xl p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4 flex flex-col items-center text-center">
+                        <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-neonBlue/25 to-deepBlue/40 border border-neonBlue/50 flex items-center justify-center shadow-neon mb-4">
+                            <span class="text-3xl font-black tracking-wider text-white">CFD</span>
+                        </div>
+                        <h3 class="text-xl font-black text-white">Chris F. Denney</h3>
+                        <p class="text-xs font-bold uppercase tracking-widest text-electricBlue mt-1">Founder &amp; Principal</p>
+                        <p class="text-xs text-slate-400 mt-1">Frontline Technology 360, LLC</p>
+                    </div>
+
+                    <div class="md:col-span-8">
+                        <span class="inline-block px-3 py-1 rounded-full bg-neonBlue/10 border border-neonBlue/30 text-electricBlue text-[11px] font-bold uppercase tracking-widest mb-4">
+                            Executive Leadership
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+                            Decades of Hands-On Mission-Critical Technology Experience
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
+                            Chris F. Denney brings decades of practical leadership across emergency telecommunications, radio systems engineering, mobile broadband fleets, and enterprise network infrastructure. Through Frontline Technology 360, LLC, he partners directly with organizations to cut through vendor complexity and deploy practical, resilient technology.
+                        </p>
+                        <div class="flex flex-wrap gap-3 text-xs font-semibold text-silverMid">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700"><i class="fa-solid fa-check text-neonBlue mr-1.5"></i>Emergency Telecommunications</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700"><i class="fa-solid fa-check text-neonBlue mr-1.5"></i>Enterprise Infrastructure</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700"><i class="fa-solid fa-check text-neonBlue mr-1.5"></i>Strategic Advisory</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. CONSULTATION REQUEST FORM (WIRED TO /api/submit)
+             ===================================================================== -->
+        <section id="contact" class="py-20 sm:py-28 bg-darkBg bg-tech-grid">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Contact Details Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-neonBlue/10 border border-neonBlue/30 text-electricBlue text-xs font-bold uppercase tracking-widest mb-4">
+                            Get In Touch
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-silver-gradient tracking-tight mb-4">
+                            Request a Consultation
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Tell us about your upcoming modernization project, fleet connectivity needs, FirstNet readiness, or digital presence goals.
+                        </p>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-6 space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-neonBlue/12 border border-neonBlue/30 flex items-center justify-center text-electricBlue shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Email</div>
+                                <a href="mailto:info@frontlinetechnology360.com" class="text-sm sm:text-base font-semibold text-white hover:text-electricBlue transition-colors break-all">
+                                    info@frontlinetechnology360.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-neonBlue/12 border border-neonBlue/30 flex items-center justify-center text-electricBlue shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Location</div>
+                                <div class="text-sm sm:text-base font-semibold text-white">Harrisonville, MO / Kansas City Metro</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-neonBlue/12 border border-neonBlue/30 flex items-center justify-center text-electricBlue shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Response Expectation</div>
+                                <div class="text-sm text-slate-300">We typically respond within one business day.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultation Form Container -->
+                <div class="lg:col-span-7 tech-card rounded-3xl p-6 sm:p-10 shadow-2xl relative">
+                    <form id="consultationForm" class="space-y-6">
+                        <!-- Hidden honeypot anti-spam field -->
+                        <input type="text" name="website_url" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="fullName" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Full Name *</label>
+                                <input type="text" id="fullName" name="full_name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition-all">
+                            </div>
+
+                            <div>
+                                <label for="organization" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Organization</label>
+                                <input type="text" id="organization" name="organization" placeholder="Agency or Company Name" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition-all">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="name@organization.com" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition-all">
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(555) 019-2834" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="service" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Service Area</label>
+                            <select id="service" name="service" class="w-full px-4 py-3 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition-all">
+                                <option value="Public Safety Radio & Station Alerting">Public Safety Radio &amp; Station Alerting</option>
+                                <option value="Mobile Broadband & Vehicle Connectivity">Mobile Broadband &amp; Vehicle Connectivity</option>
+                                <option value="First Responder Network (FirstNet)">First Responder Network (FirstNet)</option>
+                                <option value="Enterprise IT, Networks & Cybersecurity">Enterprise IT, Networks &amp; Cybersecurity</option>
+                                <option value="Technology Consulting & Advisory">Technology Consulting &amp; Advisory</option>
+                                <option value="Website & Social Media Management">Website &amp; Social Media Management</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Project / Inquiry Details</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your project timeline, system needs, or questions..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition-all"></textarea>
+                        </div>
+
+                        <!-- Inline Error Banner (shown on non-OK or network failure) -->
+                        <div id="formError" role="alert" class="hidden rounded-xl border border-red-500/40 bg-red-950/60 px-4 py-3 text-sm text-red-200 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-exclamation text-red-400 mt-0.5 shrink-0"></i>
+                            <span>
+                                We could not submit your request right now. Please try again or email <a href="mailto:Info@FLT360.LLC" class="underline text-white hover:text-electricBlue">Info@FLT360.LLC</a> directly.
+                            </span>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="w-full py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-neonBlue to-deepBlue hover:from-electricBlue hover:to-neonBlue shadow-neon-lg transition-all border border-cyan-400/30 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                            <span id="submitBtnLabel">Submit Consultation Request</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         8. FOOTER (Exact Match to Top Navbar Logo — footer_ SVG ID prefix)
+         ===================================================================== -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <!-- Exact Matching Brand Inline SVG Logo (footer_ prefix) -->
+                <a href="#top" class="flex items-center gap-3 shrink-0 group" aria-label="Frontline Technology 360 Home">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-11 h-11 flt-logo-svg drop-shadow-[0_0_10px_rgba(0,162,255,0.45)]">
+                        <defs>
+                            <radialGradient id="footer_globe" cx="42%" cy="36%" r="60%">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="50%" stop-color="#0084ff"/>
+                                <stop offset="100%" stop-color="#001f4d"/>
+                            </radialGradient>
+                            <linearGradient id="footer_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="50%" stop-color="#cbd5e1"/>
+                                <stop offset="100%" stop-color="#64748b"/>
+                            </linearGradient>
+                            <linearGradient id="footer_arrow" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#0052cc"/>
+                                <stop offset="60%" stop-color="#00a2ff"/>
+                                <stop offset="100%" stop-color="#7dd3fc"/>
+                            </linearGradient>
+                            <clipPath id="footer_clip">
+                                <circle cx="50" cy="50" r="30"/>
+                            </clipPath>
+                        </defs>
+                        <path d="M 10 56 C 10 26, 42 8, 76 18 C 90 22, 94 34, 88 44" fill="none" stroke="url(#footer_silver)" stroke-width="5.5" stroke-linecap="round"/>
+                        <circle cx="50" cy="50" r="30" fill="url(#footer_globe)" stroke="#38bdf8" stroke-width="1"/>
+                        <g clip-path="url(#footer_clip)">
+                            <ellipse cx="50" cy="50" rx="14" ry="30" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                            <line x1="20" y1="50" x2="80" y2="50" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                            <ellipse cx="50" cy="34" rx="26" ry="6" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+                            <ellipse cx="50" cy="66" rx="26" ry="6" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+                        </g>
+                        <path d="M 9 62 C 18 82, 56 88, 86 48 L 93 53 L 96 34 L 76 39 L 82 44 C 57 78, 25 72, 14 58 Z" fill="url(#footer_arrow)" stroke="#bae6fd" stroke-width="0.6"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-black text-base sm:text-lg tracking-wider text-silver-gradient">
+                            FRONT<span class="text-neonBlue">LINE</span>
+                        </span>
+                        <span class="font-bold text-[10px] sm:text-[11px] tracking-[0.18em] text-silverMid mt-0.5">
+                            TECHNOLOGY <span class="text-neonBlue font-black">360</span><span class="text-[9px] text-slate-400 font-semibold">, LLC</span>
+                        </span>
+                    </div>
+                </a>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-400">
+                    <a href="#solutions" class="hover:text-electricBlue transition-colors">Solutions</a>
+                    <a href="#platforms" class="hover:text-electricBlue transition-colors">Platforms</a>
+                    <a href="#leadership" class="hover:text-electricBlue transition-colors">Leadership</a>
+                    <a href="#mission" class="hover:text-electricBlue transition-colors">Mission</a>
+                    <a href="#contact" class="hover:text-electricBlue transition-colors">Contact</a>
+                </div>
+
+                <div class="text-xs text-slate-400 text-center md:text-right space-y-1">
+                    <div>117 S Lexington Street, STE 100, Harrisonville, MO 64701</div>
+                    <div>
+                        <a href="tel:8163796644" class="hover:text-electricBlue transition-colors">(816) 379-6644</a>
+                        <span class="mx-2 text-slate-600">&bull;</span>
+                        <a href="mailto:Info@FLT360.LLC" class="hover:text-electricBlue transition-colors">Info@FLT360.LLC</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <span class="italic text-slate-400">Public Safety Focused. Technology Driven.</span>
+                <span>&copy; 2026 Frontline Technology 360, LLC. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div id="confirmationModalCard" class="tech-card max-w-md w-full rounded-3xl p-8 text-center shadow-2xl border border-neonBlue/45 scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 rounded-2xl bg-neonBlue/15 border border-neonBlue/40 flex items-center justify-center text-electricBlue text-2xl mx-auto mb-5">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="modalTitle" class="text-2xl font-black text-white mb-3">Request Received</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-7">
+                Thank you for contacting Frontline Technology 360, LLC. Your consultation request has been submitted and we will follow up within one business day.
+            </p>
+            <button id="closeModalBtn" type="button" class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-neonBlue to-deepBlue hover:from-electricBlue hover:to-neonBlue shadow-neon transition-all">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Inline JavaScript: Navigation, Smooth Scroll & /api/submit Form Handler -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+            });
+        });
+
+        // Confirmation Modal Controls
+        const confirmationModal = document.getElementById('confirmationModal');
+        const confirmationModalCard = document.getElementById('confirmationModalCard');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function openModal() {
+            confirmationModal.classList.remove('hidden');
+            setTimeout(() => {
+                confirmationModal.classList.remove('opacity-0');
+                confirmationModalCard.classList.remove('scale-95');
+                confirmationModalCard.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            confirmationModal.classList.add('opacity-0');
+            confirmationModalCard.classList.remove('scale-100');
+            confirmationModalCard.classList.add('scale-95');
+            setTimeout(() => {
+                confirmationModal.classList.add('hidden');
+            }, 300);
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        confirmationModal.addEventListener('click', (e) => {
+            if (e.target === confirmationModal) closeModal();
+        });
+
+        // Consultation Form -> Cloudflare Pages Function (/api/submit)
+        const consultationForm = document.getElementById('consultationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitBtnLabel = document.getElementById('submitBtnLabel');
+        const formError = document.getElementById('formError');
+
+        consultationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formError.classList.add('hidden');
+
+            const originalLabel = submitBtnLabel.textContent;
+            submitBtn.disabled = true;
+            submitBtnLabel.textContent = 'Sending...';
+
+            try {
+                const formData = new FormData(consultationForm);
+                const res = await fetch('/api/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (res.ok) {
+                    consultationForm.reset();
+                    openModal();
+                } else {
+                    formError.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error('Consultation form submission error:', err);
+                formError.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnLabel.textContent = originalLabel;
+            }
+        });
+    </script>
+</body>
+</html>
